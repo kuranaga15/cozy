@@ -7,24 +7,21 @@
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
-    body { padding: 10px 6px; font-family: Arial, sans-serif; background-color: #ffffff; color: #111111; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+    body { padding: 4px 4px 0; font-family: Arial, sans-serif; background-color: #ffffff; color: #111111; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
     canvas { width: 100%; max-width: 180px; height: auto; display: block; }
-    .time-display { font-size: 18px; color: #111111; text-align: center; margin-top: 4px; letter-spacing: 0.05em; }
   </style>
 </head>
 <body>
   <canvas id="clock" width="200" height="200"></canvas>
-  <div class="time-display" id="timeDisplay"></div>
   <script>
     const canvas = document.getElementById('clock');
     const ctx = canvas.getContext('2d');
     const radius = canvas.width / 2;
-    const timeDisplay = document.getElementById('timeDisplay');
     function drawClock() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.save(); ctx.translate(radius, radius);
       drawMarkers(ctx, radius); drawTime(ctx, radius);
-      ctx.restore(); updateTimeDisplay();
+      ctx.restore();
     }
     function drawMarkers(ctx, radius) {
       ctx.strokeStyle = '#111111'; ctx.lineWidth = 2;
@@ -47,10 +44,6 @@
     function drawHand(ctx, pos, length, width) {
       ctx.beginPath(); ctx.lineWidth = width; ctx.strokeStyle = '#111111';
       ctx.moveTo(0, 0); ctx.rotate(pos); ctx.lineTo(0, -length); ctx.stroke(); ctx.rotate(-pos);
-    }
-    function updateTimeDisplay() {
-      const now = new Date();
-      timeDisplay.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
     }
     drawClock(); setInterval(drawClock, 1000);
   </script>
