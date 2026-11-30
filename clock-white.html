@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clock (White)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { padding: 10px 6px; font-family: Arial, sans-serif; background-color: #ffffff; color: #111111; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+    canvas { width: 100%; max-width: 180px; height: auto; display: block; }
+    .time-display { font-size: 18px; color: #111111; text-align: center; margin-top: 4px; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <canvas id="clock" width="200" height="200"></canvas>
+  <div class="time-display" id="timeDisplay"></div>
+  <script>
+    const canvas = document.getElementById('clock');
+    const ctx = canvas.getContext('2d');
+    const radius = canvas.width / 2;
+    const timeDisplay = document.getElementById('timeDisplay');
+    function drawClock() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save(); ctx.translate(radius, radius);
+      drawMarkers(ctx, radius); drawTime(ctx, radius);
+      ctx.restore(); updateTimeDisplay();
+    }
+    function drawMarkers(ctx, radius) {
+      ctx.strokeStyle = '#111111'; ctx.lineWidth = 2;
+      for (let i = 0; i < 12; i++) {
+        const angle = (i * Math.PI) / 6;
+        const start = radius * 0.95; const end = radius * 0.80;
+        ctx.beginPath();
+        ctx.moveTo(start * Math.cos(angle), start * Math.sin(angle));
+        ctx.lineTo(end * Math.cos(angle), end * Math.sin(angle));
+        ctx.stroke();
+      }
+    }
+    function drawTime(ctx, radius) {
+      const now = new Date(); const hour = now.getHours(); const minute = now.getMinutes();
+      const hourAngle = ((hour % 12 + minute / 60) * Math.PI) / 6;
+      drawHand(ctx, hourAngle, radius * 0.5, 3);
+      const minuteAngle = (minute * Math.PI) / 30;
+      drawHand(ctx, minuteAngle, radius * 0.8, 3);
+    }
+    function drawHand(ctx, pos, length, width) {
+      ctx.beginPath(); ctx.lineWidth = width; ctx.strokeStyle = '#111111';
+      ctx.moveTo(0, 0); ctx.rotate(pos); ctx.lineTo(0, -length); ctx.stroke(); ctx.rotate(-pos);
+    }
+    function updateTimeDisplay() {
+      const now = new Date();
+      timeDisplay.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    }
+    drawClock(); setInterval(drawClock, 1000);
+  </script>
+</body>
+</html>
