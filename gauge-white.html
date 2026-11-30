@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Gauge (White)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { padding: 10px 8px; font-family: Arial, sans-serif; background-color: #ffffff; color: #111111; overflow: hidden; }
+    .progress-container { display: flex; align-items: center; gap: 8px; width: 100%; margin-bottom: 12px; }
+    .progress-container:last-child { margin-bottom: 0; }
+    .progress-title { font-size: 14px; flex: 0 0 44px; }
+    .progress-bar { position: relative; flex: 1 1 auto; min-width: 0; height: 9px; background-color: #e9e9e9; border: 1.5px solid #111111; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background-color: #ffffff; border-right: 1.5px solid #111111; transition: width 0.3s ease; }
+    .progress-percentage { font-size: 12px; color: #111111; flex: 0 0 auto; min-width: 38px; text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="progress-container">
+    <div class="progress-title">year</div>
+    <div class="progress-bar"><div class="progress-fill" id="yearProgress"></div></div>
+    <div class="progress-percentage" id="yearPercentage"></div>
+  </div>
+  <div class="progress-container">
+    <div class="progress-title">month</div>
+    <div class="progress-bar"><div class="progress-fill" id="monthProgress"></div></div>
+    <div class="progress-percentage" id="monthPercentage"></div>
+  </div>
+  <script>
+    function updateProgress() {
+      const now = new Date();
+      const startOfYear = new Date(now.getFullYear(), 0, 1);
+      const endOfYear = new Date(now.getFullYear() + 1, 0, 1);
+      const yearProgress = ((now - startOfYear) / (endOfYear - startOfYear)) * 100;
+      const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+      const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      const monthProgress = ((now - startOfMonth) / (endOfMonth - startOfMonth)) * 100;
+      document.getElementById('yearProgress').style.width = yearProgress.toFixed(1) + '%';
+      document.getElementById('yearPercentage').textContent = yearProgress.toFixed(1) + '%';
+      document.getElementById('monthProgress').style.width = monthProgress.toFixed(1) + '%';
+      document.getElementById('monthPercentage').textContent = monthProgress.toFixed(1) + '%';
+    }
+    updateProgress(); setInterval(updateProgress, 1000 * 60);
+  </script>
+</body>
+</html>
