@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clock minutes</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  canvas {
+    width: min(96vw, 96vh);
+    height: min(96vw, 96vh);
+    display: block;
+  }
+</style>
+</head>
+<body>
+<canvas id="clock" width="880" height="880"></canvas>
+<script>
+  const cvs = document.getElementById("clock");
+  const ctx = cvs.getContext("2d");
+  const S = 880, C = S / 2, R = S / 2 - 8;
+  const FONT = '"Helvetica Neue", "Hiragino Kaku Gothic ProN", Arial, sans-serif';
+
+  function draw() {
+    const now = new Date();
+    const h = now.getHours() % 12;
+    const m = now.getMinutes();
+    const s = now.getSeconds() + now.getMilliseconds() / 1000;
+
+    ctx.clearRect(0, 0, S, S);
+
+    // thin rim
+    ctx.beginPath();
+    ctx.arc(C, C, R - 2, 0, Math.PI * 2);
+    ctx.strokeStyle = "#e3e3e3";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // minute numbers: 60, 5, 10 ... 55 around the rim
+    ctx.fillStyle = "#a8a8a8";
+    ctx.font = "100 34px " + FONT;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let i = 0; i < 12; i++) {
+      const v = i * 5;
+      const label = v === 0 ? "60" : String(v);
+      const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+      const r = R * 0.865;
+      ctx.fillText(label, C + Math.cos(a) * r, C + Math.sin(a) * r + 2);
+    }
+
+    // hour numbers: 1-12, thin black
+    ctx.fillStyle = "#1c1c1c";
+    ctx.font = "100 62px " + FONT;
+    for (let i = 1; i <= 12; i++) {
+      const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+      const r = R * 0.60;
+      ctx.fillText(String(i), C + Math.cos(a) * r, C + Math.sin(a) * r + 3);
+    }
+
+    function hand(angle, len, width, color) {
+      ctx.beginPath();
+      ctx.moveTo(C - Math.cos(angle) * len * 0.12, C - Math.sin(angle) * len * 0.12);
+      ctx.lineTo(C + Math.cos(angle) * len, C + Math.sin(angle) * len);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+
+    const ha = ((h + m / 60) / 12) * Math.PI * 2 - Math.PI / 2;
+    const ma = ((m + s / 60) / 60) * Math.PI * 2 - Math.PI / 2;
+    const sa = (s / 60) * Math.PI * 2 - Math.PI / 2;
+
+    hand(ha, R * 0.40, 7, "#1c1c1c");
+    hand(ma, R * 0.68, 4.5, "#1c1c1c");
+    hand(sa, R * 0.74, 2, "#c9c9c9");
+
+    ctx.beginPath();
+    ctx.arc(C, C, 7, 0, Math.PI * 2);
+    ctx.fillStyle = "#1c1c1c";
+    ctx.fill();
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>
+</body>
+</html>
