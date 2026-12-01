@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clock digital</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: #ffffff;
+    font-family: "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Segoe UI", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #1c1c1c;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #time {
+    font-weight: 100;
+    font-size: min(30vw, 52vh);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  #time .colon { font-weight: 100; }
+  #date {
+    margin-top: 2.2vh;
+    font-weight: 200;
+    font-size: min(5.2vw, 9vh);
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #9a9a9a;
+  }
+</style>
+</head>
+<body>
+  <div id="time">00:00</div>
+  <div id="date">—</div>
+<script>
+  const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function tick() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2, "0");
+    const m = String(now.getMinutes()).padStart(2, "0");
+    document.getElementById("time").textContent = h + ":" + m;
+    document.getElementById("date").textContent =
+      DAYS[now.getDay()] + " · " + MONTHS[now.getMonth()] + " " + now.getDate();
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
